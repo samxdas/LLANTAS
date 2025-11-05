@@ -1,0 +1,56 @@
+<%- include("templates/header", {titulo:"INICIO 🐺💚"}) %>
+<br>
+<a href="/nuevaLlanta" class="btn btn-primary mb-3">+ Agregar Llanta</a>
+<!-- Mostrar mensaje de búsqueda si hay término -->
+<% if (termino && termino !== '') { %>
+    <div class="alert alert-primary d-flex justify-content-between align-items-center">
+        <span>
+            <strong> Resultados de búsqueda:</strong> 
+            Se encontro <strong><%= llantasMongo.length %></strong> resultado(s) para "<strong><%= termino %></strong>"
+        </span>
+        <a href="/" class="btn btn-secondary btn-sm">Limpiar búsqueda</a>
+    </div>
+<% } %>
+
+<table class="table table-striped">
+	<thead>
+		<tr>
+			<th>MEDIDA</th>
+			<th>MARCA</th>
+			<th>CANTIDAD</th>
+			<th>PRECIO UNITARIO</th>
+			<th>UBICACIÓN</th>
+			<th>ACCIONES</th>
+		</tr>
+	</thead>
+	<tbody>
+		<% if(llantasMongo.length === 0) { %>
+			<tr>
+				<td colspan="6" style="text-align: center;">
+					<% if (termino && termino !== '') { %>
+						NO SE ENCONTRARON LLANTAS CON "<%= termino %>"
+					<% } else { %>
+						AQUÍ SE MOSTRARÁN LAS LLANTAS QUE SE TIENEN
+					<% } %>
+				</td>
+			</tr>
+		<% } else { %>
+			<% llantasMongo.forEach(llanta => { %>
+				<tr>
+					<td><%= llanta.medida %></td>
+					<td><%= llanta.marca %></td>
+					<td><%= llanta.cantidad %></td>
+					<td>$<%= llanta.precioUnitario %></td>
+					<td><%= llanta.ubicacion %></td>
+					<td>
+						<a href="/editarLlanta/<%= llanta._id %>" class="btn btn-warning ">Editar</a>
+						<a href="/borrarLlanta/<%= llanta._id %>" class="btn btn-danger "
+							 onclick="return confirm('¿Estás seguro?')">Borrar</a>
+					</td>
+				</tr>
+			<% }) %>
+		<% } %>
+	</tbody>
+</table>
+
+<%- include("templates/footer") %>

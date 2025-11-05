@@ -1,0 +1,33 @@
+<%- include("templates/header", {titulo:"AGREGAR LLANTA 🐺💚"}) %>
+
+<form action="/nuevaLlanta" method="POST">
+  <div class="mb-3">
+    <label for="medida" class="form-label">Medida</label>
+    <input type="text" class="form-control" id="medida" name="medida" placeholder="Ej: 205/55R16" required>
+  </div>
+  
+  <div class="mb-3">
+    <label for="marca" class="form-label">Marca</label>
+    <input type="text" class="form-control" id="marca" name="marca" placeholder="Ej: Michelin" required>
+  </div>
+  
+  <div class="mb-3">
+    <label for="cantidad" class="form-label">Cantidad</label>
+    <input type="number" class="form-control" id="cantidad" name="cantidad" placeholder="0" min="0" required>
+  </div>
+  
+  <div class="mb-3">
+    <label for="precioUnitario" class="form-label">Precio Unitario</label>
+    <input type="number" class="form-control" id="precioUnitario" name="precioUnitario" placeholder="0.00" min="0" step="0.01" required>
+  </div>
+  
+  <div class="mb-3">
+    <label for="ubicacion" class="form-label">Ubicación </label>
+    <input type="text" class="form-control" id="ubicacion" name="ubicacion" placeholder="Ej: Estante A/ CDMX">
+  </div>
+  
+  <button type="submit" class="btn btn-primary">Guardar Llanta</button>
+  <a href="/" class="btn btn-secondary">Cancelar</a>
+</form>
+
+<%- include("templates/footer") %>

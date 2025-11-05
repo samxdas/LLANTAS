@@ -1,0 +1,35 @@
+<%- include("templates/header", {titulo:"EDITAR LLANTA 🐺💚"}) %>
+
+<form action="/editarLlanta" method="POST">
+  <input type="hidden" name="id" value="<%= llantaMongo._id %>">
+  
+  <div class="mb-3">
+    <label for="medida" class="form-label">Medida</label>
+    <input type="text" class="form-control" id="medida" name="medida" value="<%= llantaMongo.medida %>" required>
+  </div>
+  
+  <div class="mb-3">
+    <label for="marca" class="form-label">Marca</label>
+    <input type="text" class="form-control" id="marca" name="marca" value="<%= llantaMongo.marca %>" required>
+  </div>
+  
+  <div class="mb-3">
+    <label for="cantidad" class="form-label">Cantidad</label>
+    <input type="number" class="form-control" id="cantidad" name="cantidad" value="<%= llantaMongo.cantidad %>" min="0" required>
+  </div>
+  
+  <div class="mb-3">
+    <label for="precioUnitario" class="form-label">Precio Unitario</label>
+    <input type="number" class="form-control" id="precioUnitario" name="precioUnitario" value="<%= llantaMongo.precioUnitario %>" min="0" step="0.01" required>
+  </div>
+  
+  <div class="mb-3">
+    <label for="ubicacion" class="form-label">Ubicación</label>
+    <input type="text" class="form-control" id="ubicacion" name="ubicacion" value="<%= llantaMongo.ubicacion %>">
+  </div>
+  
+  <button type="submit" class="btn btn-success">Guardar Cambios</button>
+  <a href="/" class="btn btn-secondary">Cancelar</a>
+</form>
+
+<%- include("templates/footer") %>
